@@ -1,0 +1,1938 @@
+:root {
+    --accent: #1793d1;
+    --green: #3fb950;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+    --background: #050505;
+    --surface: #0c1118;
+    --blue: #1793d1;
+    --text: #e6edf3;
+    --muted: #8995a3;
+    --border: #1c2935;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    min-height: 100vh;
+}
+
+.blue {
+    color: var(--blue);
+}
+
+/* NAVIGATION */
+
+.navbar {
+    height: 76px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.navbar nav {
+    display: flex;
+    gap: 30px;
+}
+
+.navbar nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.navbar nav a:hover {
+    color: var(--blue);
+}
+
+.system-status {
+    color: var(--muted);
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--blue);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--blue);
+}
+
+/* HERO */
+
+.hero {
+    max-width: 1100px;
+    margin: auto;
+    padding: 110px 30px;
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    align-items: center;
+    gap: 60px;
+    min-height: 600px;
+}
+
+.eyebrow,
+.section-label {
+    color: var(--blue);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 5vw, 65px);
+    line-height: 1.2;
+    letter-spacing: -3px;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+    max-width: 470px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.hero-buttons a {
+    padding: 13px 17px;
+    text-decoration: none;
+    font-size: 11px;
+    transition: 0.2s;
+}
+
+.primary-button {
+    background: var(--blue);
+    color: #050505;
+}
+
+.primary-button:hover {
+    background: #38bdf8;
+}
+
+.secondary-button {
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.secondary-button:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+/* TERMINAL */
+
+
+/* TERMINAL */
+
+.terminal {
+    background: #080d13;
+    border: 1px solid #1c2935;
+    border-radius: 9px;
+    overflow: hidden;
+    box-shadow: 0 15px 50px #00000070;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.terminal-top {
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+    background: #101721;
+    border-bottom: 1px solid #1c2935;
+}
+
+.terminal-dots {
+    display: flex;
+    gap: 7px;
+}
+
+.terminal-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #f85149;
+}
+
+.terminal-dots span:nth-child(2) {
+    background: #d29922;
+}
+
+.terminal-dots span:nth-child(3) {
+    background: #3fb950;
+}
+
+.terminal-title {
+    color: #8995a3;
+    font-size: 10px;
+}
+
+.terminal-menu {
+    color: #8995a3;
+    font-size: 13px;
+}
+
+.terminal-content {
+    padding: 22px;
+    min-height: 290px;
+    font-size: 11px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.terminal-info {
+    color: #8995a3;
+}
+
+.terminal-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.prompt {
+    color: #1793d1;
+}
+
+.directory {
+    color: #56a8e8;
+}
+
+.symbol {
+    color: #e6edf3;
+}
+
+.command {
+    color: #e6edf3;
+}
+
+.terminal-output {
+    margin: 12px 0;
+}
+
+.terminal-output p {
+    color: #1793d1;
+    white-space: pre;
+}
+
+.terminal-output .white {
+    color: #c9d1d9;
+}
+
+.cursor {
+    color: #1793d1;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+
+.terminal-content {
+    padding: 25px 20px;
+    font-size: 11px;
+    line-height: 2.2;
+    overflow-wrap: anywhere;
+}
+
+.terminal-output {
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.cursor {
+    color: var(--blue);
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* CONTENT SECTIONS */
+
+.content-section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 80px 30px;
+    border-top: 1px solid var(--border);
+}
+
+.content-section h2 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.content-section p:not(.section-label) {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px 8%;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .system-status {
+        display: none;
+    }
+
+    .navbar nav {
+        gap: 15px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 80px;
+        gap: 50px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    footer {
+        padding: 25px 5%;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .navbar nav {
+        gap: 10px;
+    }
+
+    .navbar nav a {
+        font-size: 10px;
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+}
+
+
+/* TERMINAL INTERACTIVA */
+
+#terminal-history {
+    margin-bottom: 12px;
+}
+
+#terminal-input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #e6edf3;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    caret-color: #1793d1;
+}
+
+.terminal-line {
+    align-items: center;
+}
+
+.terminal-content {
+
+    padding: 25px;
+    min-height: 400px;
+    max-height: 450px;
+    font-size: 13px;
+    line-height: 2;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+}
+
+
+.terminal-content::-webkit-scrollbar {
+    width: 5px;
+}
+
+.terminal-content::-webkit-scrollbar-thumb {
+    background: #26394b;
+    border-radius: 10px;
+}
+
+.command-output {
+    color: #8995a3;
+    margin: 5px 0 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.command-blue {
+    color: #1793d1;
+}
+
+.command-error {
+    color: #f85149;
+}
+
+
+/* PROMPT ESTILO ARCH LINUX */
+
+.prompt {
+    color: #1793d1;
+    font-weight: 700;
+}
+
+.directory {
+    color: #3fb950;
+    font-weight: 600;
+}
+
+.symbol {
+    color: #e6edf3;
+    font-weight: 700;
+}
+
+/* CURSOR PARPADEANTE */
+
+#terminal-input {
+    caret-color: #1793d1;
+}
+
+/* SELECCIÓN DE TEXTO */
+
+#terminal-input::selection {
+    background: #1793d1;
+    color: #ffffff;
+}
+
+/* EFECTO AL ENTRAR A LA TERMINAL */
+
+.terminal {
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.terminal:focus-within {
+    border-color: #1793d1;
+    box-shadow: 0 0 20px #1793d120;
+}
+
+
+/* SALIDA DE NEOFETCH */
+
+.command-output {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    line-height: 1.7;
+    color: #8995a3;
+    padding: 8px 0;
+    white-space: pre-wrap;
+}
+
+/* NEOFETCH ESTILO ARCH */
+
+.command-output {
+    color: #8995a3;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    line-height: 1.7;
+    white-space: pre;
+}
+
+.neofetch-logo {
+    color: #1793d1;
+}
+
+.neofetch-title {
+    color: #1793d1;
+    font-weight: bold;
+}
+
+
+/* NEOFETCH CON COLORES */
+
+.neofetch-output {
+    color: #8995a3;
+    line-height: 1.7;
+    font-size: 11px;
+}
+
+.neofetch-logo {
+    color: #1793d1;
+    font-weight: bold;
+}
+
+.neofetch-title {
+    color: #1793d1;
+    font-weight: bold;
+}
+
+.neofetch-separator {
+    color: #26394b;
+}
+
+.neofetch-blue {
+    color: #1793d1;
+    font-weight: bold;
+}
+
+.neofetch-green {
+    color: #3fb950;
+}
+
+.neofetch-colors {
+    color: #1793d1;
+    letter-spacing: 2px;
+}
+
+/* ESCALA GENERAL DE LINUX SPACE */
+
+body {
+    zoom: 0.9;
+}
+
+
+
+.prompt {
+    color: var(--accent) !important;
+}
+
+.directory {
+    color: var(--green) !important;
+}
+
+.neofetch-logo,
+.neofetch-title,
+.neofetch-blue {
+    color: var(--accent) !important;
+}
+
+.neofetch-green {
+    color: var(--green) !important;
+}
+
+/* DISTRIBUCIONES */
+
+
+
+.distro-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #102333;
+    color: var(--accent);
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 8px;
+    margin-bottom: 22px;
+}
+
+.distro-card h3 {
+    color: #e6edf3;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.distro-card p {
+    color: #8995a3;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.distro-tag {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.distro-link {
+    display: inline-block;
+    margin-top: 22px;
+    color: var(--accent);
+    font-size: 12px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.distro-link:hover {
+    color: #e6edf3;
+    transform: translateX(4px);
+}
+
+/* LOGOTIPOS DE DISTRIBUCIONES */
+
+.distro-logo {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 22px;
+}
+
+.distro-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* CARACTERÍSTICAS DE LINUX */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.feature-card {
+    background: #0c1118;
+    border: 1px solid #1c2935;
+    border-radius: 8px;
+    padding: 25px;
+    transition: 0.25s ease;
+}
+
+.feature-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+}
+
+.feature-number {
+    color: var(--accent);
+    font-size: 12px;
+}
+
+.feature-card h3 {
+    color: #e6edf3;
+    margin: 22px 0 12px;
+    font-size: 17px;
+}
+
+.feature-card p {
+    color: #8995a3;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* UNIVERSO LINUX */
+
+.concept-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.concept-card {
+    background: #0c1118;
+    border: 1px solid #1c2935;
+    border-radius: 8px;
+    padding: 25px;
+    transition: 0.25s ease;
+}
+
+.concept-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+}
+
+.concept-number {
+    color: var(--accent);
+    font-size: 12px;
+}
+
+.concept-card h3 {
+    color: #e6edf3;
+    margin: 22px 0 12px;
+    font-size: 17px;
+}
+
+.concept-card p {
+    color: #8995a3;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.concept-card a {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--accent);
+    font-size: 12px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.concept-card a:hover {
+    color: #e6edf3;
+}
+
+.feature-card a {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--accent);
+    font-size: 12px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.feature-card a:hover {
+    color: #e6edf3;
+}
+
+/* LOGOTIPO ANIMADO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.logo-icon {
+    width: 23px;
+    height: 23px;
+    object-fit: contain;
+    animation: logo-float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 5px rgba(23, 147, 209, 0.4));
+}
+
+@keyframes logo-float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-4px) rotate(8deg);
+    }
+}
+
+/* FONDO DE CUADRÍCULA ANIMADA */
+
+body {
+    position: relative;
+}
+
+/* FONDO DE CUADRÍCULA ANIMADA */
+
+body {
+    position: relative;
+}
+
+/* FONDO DE CUADRÍCULA ANIMADA */
+
+.grid-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(rgba(23, 147, 209, 0.10) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(23, 147, 209, 0.10) 1px, transparent 1px);
+
+    background-size: 45px 45px;
+
+    animation: grid-move 8s linear infinite;
+}
+
+@keyframes grid-move {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 90px 90px;
+    }
+}
+
+/* BOTÓN DEL MENÚ MÓVIL */
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid #1c2935;
+    color: #1793d1;
+    font-size: 22px;
+    padding: 5px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* VISTA PARA MÓVILES */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        position: relative;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navbar nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 200px;
+        padding: 15px;
+        background: #0c1118;
+        border: 1px solid #1c2935;
+        border-radius: 8px;
+        flex-direction: column;
+        gap: 18px;
+        z-index: 100;
+    }
+
+    .navbar nav.active {
+        display: flex;
+    }
+
+    .system-status {
+        display: none;
+    }
+}
+
+/* ETIQUETA DE VERSIÓN */
+
+.version-tag {
+    font-size: 9px;
+    color: #1793d1;
+    background: rgba(23, 147, 209, 0.10);
+    border: 1px solid rgba(23, 147, 209, 0.25);
+    padding: 3px 6px;
+    border-radius: 4px;
+    margin-left: 5px;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+}
+
+/* MENÚ DE NAVEGACIÓN */
+#main-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#main-nav a {
+    color: #8995a3;
+    text-decoration: none;
+    font-size: 12px;
+    padding: 9px 13px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    transition: all 0.25s ease;
+}
+
+/* EFECTO AL PASAR EL CURSOR */
+#main-nav a:hover {
+    color: #1793d1;
+    background: rgba(23, 147, 209, 0.08);
+    border-color: rgba(23, 147, 209, 0.20);
+}
+
+/* ENLACE SELECCIONADO */
+#main-nav a.active {
+    color: #1793d1;
+    background: rgba(23, 147, 209, 0.12);
+    border-color: rgba(23, 147, 209, 0.25);
+}
+
+
+/* Información técnica de distribuciones */
+
+.distro-info {
+    margin: 20px 0;
+    padding: 14px;
+    background: #080d13;
+    border: 1px solid #1c2935;
+    border-radius: 8px;
+}
+
+.distro-info p {
+    margin: 8px 0;
+    font-size: 12px;
+    color: #8995a3;
+}
+
+.distro-info strong {
+    color: #1793d1;
+    font-weight: 600;
+}
+
+
+/* Artículos del universo Linux */
+
+.terminal-article {
+    max-width: 850px;
+    margin-top: 40px;
+}
+
+.terminal-article h3 {
+    color: #e6edf3;
+    font-size: 19px;
+    margin-top: 38px;
+    margin-bottom: 15px;
+}
+
+.terminal-article p,
+.terminal-article li {
+    color: #8995a3;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.terminal-article ul {
+    padding-left: 22px;
+}
+
+.command-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.command-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 14px;
+    background: #0c1118;
+    border: 1px solid #1c2935;
+    border-radius: 6px;
+}
+
+.command-item code {
+    color: #1793d1;
+    min-width: 90px;
+}
+
+.command-item span {
+    color: #8995a3;
+    font-size: 13px;
+}
+
+.concept-card {
+    text-decoration: none;
+    color: inherit;
+}
+
+.concept-card:hover {
+    text-decoration: none;
+}
+
+/* Colores de los entornos de escritorio */
+
+.entorno-kde {
+    color: #1d99f3 !important;
+}
+
+.entorno-gnome {
+    color: #ff7800 !important;
+}
+
+.entorno-xfce {
+    color: #4a90d9 !important;
+}
+
+.entorno-cinnamon {
+    color: #8bc34a !important;
+}
+
+.entorno-lxqt {
+    color: #00aeef !important;
+}
+
+/* Colores de los entornos de escritorio */
+
+.terminal-article h3.entorno-kde {
+    color: #1d99f3 !important;
+}
+
+.terminal-article h3.entorno-gnome {
+    color: #ff7800 !important;
+}
+
+.terminal-article h3.entorno-xfce {
+    color: #4a90d9 !important;
+}
+
+.terminal-article h3.entorno-cinnamon {
+    color: #8bc34a !important;
+}
+
+.terminal-article h3.entorno-lxqt {
+    color: #00aeef !important;
+}
+
+
+/* Organización de artículos */
+
+.article-section {
+    margin-top: 55px;
+    padding-bottom: 35px;
+    border-bottom: 1px solid #1c2935;
+}
+
+.article-section:last-child {
+    border-bottom: none;
+}
+
+.article-number {
+    display: block;
+    color: #1793d1;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.info-card {
+    padding: 20px;
+    background: #0c1118;
+    border: 1px solid #1c2935;
+    border-radius: 7px;
+    transition: 0.25s ease;
+}
+
+.info-card:hover {
+    border-color: #1793d1;
+    transform: translateY(-3px);
+}
+
+.info-card h4 {
+    color: #e6edf3;
+    font-size: 14px;
+    margin: 0 0 10px;
+}
+
+.info-card p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+@media (max-width: 650px) {
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Colores de los gestores de paquetes */
+
+.terminal-article h3.paquete-pacman {
+    color: #1793d1 !important;
+}
+
+.terminal-article h3.paquete-apt {
+    color: #e95420 !important;
+}
+
+.terminal-article h3.paquete-dnf {
+    color: #3c6eb4 !important;
+}
+
+.terminal-article h3.paquete-zypper {
+    color: #73ba25 !important;
+}
+
+
+/* =================================
+   REDISEÑO DE DISTRIBUCIONES
+================================= */
+
+.distro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+    margin-top: 35px;
+    align-items: stretch;
+}
+
+.distro-card {
+    display: flex;
+    flex-direction: column;
+    background: #0c1118;
+    border: 1px solid #1c2935;
+    border-radius: 10px;
+    padding: 28px;
+    min-width: 0;
+    transition: 0.3s ease;
+}
+
+.distro-card:hover {
+    border-color: #1793d1;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(23, 147, 209, 0.08);
+}
+
+.distro-logo {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #111923;
+    border: 1px solid #1c2935;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.distro-logo img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+}
+
+.distro-card h3 {
+    color: #e6edf3;
+    font-size: 19px;
+    margin: 0 0 12px;
+}
+
+.distro-card > p {
+    color: #8995a3;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.distro-tag {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 6px 10px;
+    color: #1793d1;
+    background: rgba(23, 147, 209, 0.09);
+    border: 1px solid rgba(23, 147, 209, 0.2);
+    border-radius: 5px;
+    font-size: 10px;
+    margin-bottom: 20px;
+}
+
+.distro-info {
+    padding: 15px;
+    background: #080d13;
+    border: 1px solid #1c2935;
+    border-radius: 7px;
+    margin-bottom: 22px;
+}
+
+.distro-info p {
+    color: #8995a3;
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 7px 0;
+}
+
+.distro-info strong {
+    color: #e6edf3;
+}
+
+.distro-link {
+    display: inline-block;
+    margin-top: auto;
+    padding-top: 12px;
+    color: #1793d1;
+    font-size: 12px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.distro-link:hover {
+    color: #e6edf3;
+}
+
+/* ADAPTACIÓN A MÓVILES */
+
+@media (max-width: 650px) {
+    .distro-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    .distro-card {
+        width: 100%;
+        max-width: 380px;
+    }
+}
+
+
+/* PRESENTACIÓN ABOUT */
+
+.about-label {
+    display: inline-block;
+    color: #1793d1;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
+
+.about-text h3 {
+    color: #e6edf3;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.about-text p {
+    line-height: 1.9;
+}
+
+.about-info {
+    border-left: 1px solid #1c2935;
+    padding-left: 25px;
+}
+
+.about-info > div {
+    padding: 13px 0;
+    border-bottom: 1px solid #1c2935;
+}
+
+.about-info > div:last-child {
+    border-bottom: none;
+}
+
+.about-info span {
+    display: block;
+    color: #8995a3;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+.about-info strong {
+    color: #e6edf3;
+    font-size: 13px;
+}
+
+.about-info .author-name {
+    color: #1793d1;
+}
+
+.about-info .project-status {
+    color: #e5bd45;
+}
+
+@media (max-width: 650px) {
+    .about-info {
+        border-left: none;
+        border-top: 1px solid #1c2935;
+        padding: 15px 0 0;
+    }
+}
+
+/* LOGOTIPO PERSONAL */
+
+.about-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #1c2935;
+    border-radius: 10px;
+    background: #080d13;
+}
+
+.about-logo img {
+    width: 170px;
+    height: 170px;
+    object-fit: contain;
+}
+
+.about-logo span {
+    color: #8995a3;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 10px;
+}
+
+/* =================================
+   ABOUT - PERFIL SUNIX
+================================= */
+
+.about-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 35px;
+}
+
+.about-profile {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 40px 35px;
+    background: #0c1118;
+    border: 1px solid #1c2935;
+    border-radius: 14px;
+    transition: 0.3s ease;
+}
+
+.about-profile:hover {
+    border-color: #ef4444;
+    box-shadow: 0 10px 35px rgba(239, 68, 68, 0.07);
+}
+
+.about-logo {
+    width: 190px;
+    height: 190px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.about-profile h3 {
+    color: #e6edf3;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.profile-role {
+    color: #ef4444;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.about-profile p {
+    max-width: 340px;
+    color: #8995a3;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+@media (max-width: 500px) {
+    .about-profile {
+        padding: 30px 20px;
+    }
+
+    .about-logo {
+        width: 155px;
+        height: 155px;
+    }
+}
+
+/* Centrar encabezado de Acerca de */
+.content-section {
+    text-align: center;
+}
+
+.section-description {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* DATOS DEL PROYECTO */
+
+.about-info {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #1c2935;
+}
+
+.about-info-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    padding: 16px 10px;
+    background: #080d13;
+    border: 1px solid #1c2935;
+    border-radius: 8px;
+}
+
+.about-info-card span {
+    color: #8995a3;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.about-info-card strong {
+    color: #e6edf3;
+    font-size: 12px;
+}
+
+.about-info-card .status-development {
+    color: #eab308;
+}
+
+@media (max-width: 500px) {
+    .about-info {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Ajuste de posición en Acerca de */
+.about-section {
+    padding-top: 20px;
+    margin-top: 0;
+}
+
+@media (max-width: 768px) {
+    #main-nav {
+        display: none;
+    }
+
+    #main-nav.active {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+/* Ajustar espacio superior de distribuciones */
+.distro-grid {
+    margin-top: 10px !important;
+    transform: none;
+}
+
+/* Elevar todo el apartado de distribuciones */
+.distros-section {
+    transform: translateY(-25px);
+}
+
+
+/* =================================
+   ANIMACIÓN DE APARICIÓN
+================================= */
+
+@keyframes fade-blur-in {
+    from {
+        opacity: 0;
+        filter: blur(10px);
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+}
+
+main {
+    animation: fade-blur-in 0.8s ease both;
+}
+
+/* Accesibilidad: respetar la preferencia de movimiento */
+@media (prefers-reduced-motion: reduce) {
+    main {
+        animation: none;
+    }
+}
+
+/* Centrar contenido de las tarjetas de Filosofía */
+.feature-card {
+    text-align: center;
+}
+
+.feature-card .feature-number {
+    display: block;
+}
+
+.feature-card a {
+    display: inline-block;
+}
+
+/* Centrar contenido de Código abierto */
+
+.codigo-abierto-page .content-section {
+    text-align: center;
+}
+
+.codigo-abierto-page .terminal-article {
+    text-align: center;
+}
+
+.codigo-abierto-page .article-section {
+    text-align: center;
+}
+
+.codigo-abierto-page .info-grid {
+    justify-items: center;
+}
+
+.codigo-abierto-page .info-card {
+    text-align: center;
+}
+
+/* Centrar encabezado de Código abierto */
+.codigo-abierto-page .content-section > .section-label,
+.codigo-abierto-page .content-section > h2,
+.codigo-abierto-page .content-section > .section-description {
+    text-align: center;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* =================================
+   CÓDIGO ABIERTO - CONTENIDO CENTRADO
+================================= */
+
+.codigo-abierto-page .content-section {
+    text-align: center;
+}
+
+.codigo-abierto-page .content-section > * {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.codigo-abierto-page .terminal-article {
+    width: 100%;
+    text-align: center;
+}
+
+.codigo-abierto-page .article-section {
+    text-align: center;
+}
+
+.codigo-abierto-page .article-section h3,
+.codigo-abierto-page .article-section p {
+    text-align: center;
+}
+
+.codigo-abierto-page .info-grid {
+    justify-items: center;
+}
+
+.codigo-abierto-page .info-card {
+    width: 100%;
+    text-align: center;
+}
+
+.codigo-abierto-page .info-card h3,
+.codigo-abierto-page .info-card p {
+    text-align: center;
+}
+
+
+/* =================================
+   PERSONALIZACIÓN Y COMUNIDAD
+   CONTENIDO CENTRADO
+================================= */
+
+.personalizacion-page,
+.comunidad-page {
+    text-align: center;
+}
+
+.personalizacion-page .terminal-article,
+.comunidad-page .terminal-article {
+    width: 100%;
+    text-align: center;
+}
+
+.personalizacion-page .article-section,
+.comunidad-page .article-section {
+    text-align: center;
+}
+
+.personalizacion-page .article-section h3,
+.personalizacion-page .article-section p,
+.comunidad-page .article-section h3,
+.comunidad-page .article-section p {
+    text-align: center;
+}
+
+.personalizacion-page .info-grid,
+.comunidad-page .info-grid {
+    justify-items: center;
+}
+
+.personalizacion-page .info-card,
+.comunidad-page .info-card {
+    width: 100%;
+    text-align: center;
+}
+
+.personalizacion-page .info-card h3,
+.personalizacion-page .info-card p,
+.comunidad-page .info-card h3,
+.comunidad-page .info-card p {
+    text-align: center;
+}
+
+
+/* Centrado completo de Personalización y Comunidad */
+
+.personalizacion-page .terminal-article *,
+.comunidad-page .terminal-article * {
+    text-align: center !important;
+}
+
+.personalizacion-page .terminal-article .info-grid,
+.comunidad-page .terminal-article .info-grid {
+    justify-items: center;
+}
+
+.personalizacion-page .terminal-article .info-card,
+.comunidad-page .terminal-article .info-card {
+    align-items: center;
+}
+
+
+/* =================================
+   CENTRADO DE ARTÍCULOS DE FILOSOFÍA
+================================= */
+
+.personalizacion-page .terminal-article,
+.comunidad-page .terminal-article {
+    text-align: center !important;
+}
+
+.personalizacion-page .terminal-article .article-section,
+.comunidad-page .terminal-article .article-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center !important;
+}
+
+.personalizacion-page .terminal-article .article-section h3,
+.personalizacion-page .terminal-article .article-section p,
+.comunidad-page .terminal-article .article-section h3,
+.comunidad-page .terminal-article .article-section p {
+    width: 100%;
+    text-align: center !important;
+}
+
+.personalizacion-page .terminal-article .article-number,
+.comunidad-page .terminal-article .article-number {
+    display: block;
+    text-align: center !important;
+}
+
+.personalizacion-page .terminal-article .info-grid,
+.comunidad-page .terminal-article .info-grid {
+    width: 100%;
+    justify-items: center;
+}
+
+.personalizacion-page .terminal-article .info-card,
+.comunidad-page .terminal-article .info-card {
+    width: 100%;
+    align-items: center;
+    text-align: center !important;
+}
+
+.personalizacion-page .terminal-article .info-card *,
+.comunidad-page .terminal-article .info-card * {
+    text-align: center !important;
+}
+
+
+/* =================================
+   PERSONALIZACIÓN - CENTRADO TOTAL
+================================= */
+
+main.personalizacion-page .terminal-article .article-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center !important;
+}
+
+main.personalizacion-page .terminal-article .article-section > * {
+    text-align: center !important;
+}
+
+main.personalizacion-page .terminal-article .article-section p {
+    width: 100%;
+    text-align: center !important;
+}
+
+main.personalizacion-page .terminal-article .info-grid {
+    width: 100%;
+    justify-items: center;
+}
+
+main.personalizacion-page .terminal-article .info-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center !important;
+    width: 100%;
+}
+
+main.personalizacion-page .terminal-article .info-card * {
+    text-align: center !important;
+}
+
+/* Centrar contenido de Personalización */
+main.personalizacion-page .terminal-article {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+main.personalizacion-page .terminal-article .article-section {
+    text-align: center !important;
+}
+
+main.personalizacion-page .terminal-article .article-section h3,
+main.personalizacion-page .terminal-article .article-section p,
+main.personalizacion-page .terminal-article .article-section span {
+    text-align: center !important;
+}
+
+main.personalizacion-page .terminal-article .info-grid {
+    justify-items: center;
+}
+
+main.personalizacion-page .terminal-article .info-card {
+    text-align: center !important;
+}
+
+main.personalizacion-page .terminal-article .info-card * {
+    text-align: center !important;
+}
+
+/* Centrar contenido de Comunidad */
+main.comunidad-page .terminal-article {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+main.comunidad-page .terminal-article .article-section {
+    text-align: center !important;
+}
+
+main.comunidad-page .terminal-article .article-section h3,
+main.comunidad-page .terminal-article .article-section p,
+main.comunidad-page .terminal-article .article-section span {
+    text-align: center !important;
+}
+
+main.comunidad-page .terminal-article .info-grid {
+    justify-items: center;
+}
+
+main.comunidad-page .terminal-article .info-card {
+    text-align: center !important;
+}
+
+main.comunidad-page .terminal-article .info-card * {
+    text-align: center !important;
+}
+
+/* Centrar contenido de La terminal */
+main.terminal-page .terminal-article {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+main.terminal-page .terminal-article .article-section {
+    text-align: center !important;
+}
+
+main.terminal-page .terminal-article .article-section h3,
+main.terminal-page .terminal-article .article-section p,
+main.terminal-page .terminal-article .article-section span {
+    text-align: center !important;
+}
+
+main.terminal-page .terminal-article .info-grid {
+    justify-items: center;
+}
+
+main.terminal-page .terminal-article .info-card {
+    text-align: center !important;
+}
+
+main.terminal-page .terminal-article .info-card * {
+    text-align: center !important;
+}
+
+/* Centrar contenido de Entornos de escritorio */
+main.entornos-page .terminal-article {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+main.entornos-page .article-section {
+    text-align: center !important;
+}
+
+main.entornos-page .article-section h3,
+main.entornos-page .article-section p,
+main.entornos-page .article-section span {
+    text-align: center !important;
+}
+
+main.entornos-page .info-grid {
+    justify-items: center;
+}
+
+main.entornos-page .info-card {
+    text-align: center !important;
+}
+
+main.entornos-page .info-card * {
+    text-align: center !important;
+}
+
+/* Centrar contenido de Gestores de paquetes */
+main.paquetes-page .terminal-article {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+main.paquetes-page .article-section {
+    text-align: center !important;
+}
+
+main.paquetes-page .article-section h3,
+main.paquetes-page .article-section p,
+main.paquetes-page .article-section span {
+    text-align: center !important;
+}
+
+main.paquetes-page .info-grid {
+    justify-items: center;
+}
+
+main.paquetes-page .info-card {
+    text-align: center !important;
+}
+
+main.paquetes-page .info-card * {
+    text-align: center !important;
+}
+
+/* =================================
+   OPTIMIZACIÓN PARA DISPOSITIVOS MÓVILES
+================================= */
+
+@media (max-width: 768px) {
+
+    html, body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    body {
+        zoom: 1;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    main {
+        width: 100%;
+        padding-left: 18px;
+        padding-right: 18px;
+        box-sizing: border-box;
+    }
+
+    .content-section {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    h2 {
+        font-size: clamp(25px, 7vw, 34px);
+    }
+
+    .section-description {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .terminal-article {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+}
